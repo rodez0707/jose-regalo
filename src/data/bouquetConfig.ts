@@ -243,12 +243,12 @@ export const BOUQUET_CONFIG: BouquetConfig = {
         { id: 'leaf-hc-2', t: 0.56, side: 1, length: 54, width: 14, angleOffsetDeg: 28 },
       ],
       dedication: {
-        title: 'El día que todo floreció',
-        date: '19 Ago 2025',
+        title: 'Feliz mesaversario',
+        date: '29/12/2026',
         story:
-          'Hay recuerdos que se quedan para siempre como un ramo que nunca se marchita. Este es uno de esos días que llevo guardado con todo mi cariño para revivirlo cada vez que vuelvas aquí.',
-        photoSrc: '/recuerdos/recuerdo-3.jpg',
-        photoAlt: 'Foto del recuerdo: El día que todo floreció',
+          'Me encanta que podamos celebrar nuestro primer mes de novios en Navidad, pero lo que más me alegra es hacerlo contigo. El mejor regalo que me ha dado la vida eres tú y cada detalle tuyo, por más mínimo que te parezca, me parece simplemente magnífico. Por eso te hice esta página: para que vuelvas a los momentos lindos que hemos compartido y nunca olvides lo mucho que te amo. Feliz mesaversario, princesa.',
+        photoSrc: '/recuerdos/5005839651587165534.jpg',
+        photoAlt: 'Foto del recuerdo: Feliz mesaversario',
         photoCaption: 'Recuerdo III',
       },
     },
