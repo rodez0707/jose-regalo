@@ -108,7 +108,7 @@ export function MeadowBackdrop({ theme, registerMeadowLayer }: MeadowBackdropPro
     [meadow.blooms],
   );
 
-  // Clockwise orbital transition: Moon sets behind right hills while Sun rises from left hills (and vice versa)
+  // Slow, serene clockwise orbital rotation synchronized with the 2.5s dawn/dusk crossfade
   useEffect(() => {
     const wheel = celestialWheelRef.current;
     if (!wheel || prevThemeRef.current === theme) return;
@@ -120,8 +120,8 @@ export function MeadowBackdrop({ theme, registerMeadowLayer }: MeadowBackdropPro
 
     const tween = gsap.to(proxy, {
       angle: nextAngle,
-      duration: 1.45,
-      ease: 'power2.inOut',
+      duration: 2.7,
+      ease: 'sine.inOut',
       onUpdate: () => {
         orbitAngleRef.current = proxy.angle;
         wheel.setAttribute(
@@ -141,69 +141,134 @@ export function MeadowBackdrop({ theme, registerMeadowLayer }: MeadowBackdropPro
   return (
     <g data-anim="meadow-backdrop" aria-hidden="true" pointerEvents="none">
       <defs>
-        {/* Sky gradient anchored in scene coordinates so zenith-to-horizon looks identical on phone & desktop */}
+        {/* DAY sky gradient (sky blue) */}
         <linearGradient
-          id="meadow-sky-grad"
+          id="meadow-sky-day"
           gradientUnits="userSpaceOnUse"
           x1="0"
           y1="-140"
           x2="0"
           y2="620"
         >
-          <stop offset="0%" stopColor="var(--sky-top)" stopOpacity={1} />
-          <stop offset="52%" stopColor="var(--sky-mid)" stopOpacity={1} />
-          <stop offset="100%" stopColor="var(--sky-horizon)" stopOpacity={1} />
+          <stop offset="0%" stopColor="var(--day-sky-top)" stopOpacity={1} />
+          <stop offset="52%" stopColor="var(--day-sky-mid)" stopOpacity={1} />
+          <stop offset="100%" stopColor="var(--day-sky-horizon)" stopOpacity={1} />
         </linearGradient>
 
-        {/* Subtle sunlit / moonlit mist behind the central floating bouquet */}
-        <radialGradient id="meadow-hero-mist" cx="50%" cy="42%" r="46%">
-          <stop offset="0%" stopColor="var(--sky-horizon)" stopOpacity={0.28} />
-          <stop offset="65%" stopColor="var(--sky-mid)" stopOpacity={0.1} />
-          <stop offset="100%" stopColor="var(--sky-mid)" stopOpacity={0} />
+        {/* NIGHT sky gradient (deep midnight blue) */}
+        <linearGradient
+          id="meadow-sky-night"
+          gradientUnits="userSpaceOnUse"
+          x1="0"
+          y1="-140"
+          x2="0"
+          y2="620"
+        >
+          <stop offset="0%" stopColor="var(--night-sky-top)" stopOpacity={1} />
+          <stop offset="52%" stopColor="var(--night-sky-mid)" stopOpacity={1} />
+          <stop offset="100%" stopColor="var(--night-sky-horizon)" stopOpacity={1} />
+        </linearGradient>
+
+        {/* Subtle sunlit / moonlit mist layers behind the central floating bouquet */}
+        <radialGradient id="meadow-hero-mist-day" cx="50%" cy="42%" r="46%">
+          <stop offset="0%" stopColor="var(--day-sky-horizon)" stopOpacity={0.28} />
+          <stop offset="65%" stopColor="var(--day-sky-mid)" stopOpacity={0.1} />
+          <stop offset="100%" stopColor="var(--day-sky-mid)" stopOpacity={0} />
         </radialGradient>
 
-        {/* Layered rolling apple-green (Day) / deep moonlit (Night) meadow hills */}
+        <radialGradient id="meadow-hero-mist-night" cx="50%" cy="42%" r="46%">
+          <stop offset="0%" stopColor="var(--night-sky-horizon)" stopOpacity={0.28} />
+          <stop offset="65%" stopColor="var(--night-sky-mid)" stopOpacity={0.1} />
+          <stop offset="100%" stopColor="var(--night-sky-mid)" stopOpacity={0} />
+        </radialGradient>
+
+        {/* DAY rolling apple-green hills */}
         <linearGradient
-          id="meadow-hill-far"
+          id="meadow-hill-far-day"
           gradientUnits="userSpaceOnUse"
           x1="0"
           y1="520"
           x2="0"
           y2="920"
         >
-          <stop offset="0%" stopColor="var(--meadow-far)" stopOpacity={0.96} />
-          <stop offset="100%" stopColor="var(--meadow-mid)" stopOpacity={0.98} />
+          <stop offset="0%" stopColor="var(--day-meadow-far)" stopOpacity={0.97} />
+          <stop offset="100%" stopColor="var(--day-meadow-mid)" stopOpacity={1} />
         </linearGradient>
 
         <linearGradient
-          id="meadow-hill-mid"
+          id="meadow-hill-mid-day"
           gradientUnits="userSpaceOnUse"
           x1="0"
           y1="580"
           x2="0"
           y2="960"
         >
-          <stop offset="0%" stopColor="var(--meadow-mid)" stopOpacity={0.98} />
-          <stop offset="100%" stopColor="var(--meadow-near)" stopOpacity={1} />
+          <stop offset="0%" stopColor="var(--day-meadow-mid)" stopOpacity={0.98} />
+          <stop offset="100%" stopColor="var(--day-meadow-near)" stopOpacity={1} />
         </linearGradient>
 
         <linearGradient
-          id="meadow-hill-near"
+          id="meadow-hill-near-day"
           gradientUnits="userSpaceOnUse"
           x1="0"
           y1="660"
           x2="0"
           y2="1080"
         >
-          <stop offset="0%" stopColor="var(--meadow-near)" stopOpacity={1} />
-          <stop offset="100%" stopColor="var(--meadow-near)" stopOpacity={1} />
+          <stop offset="0%" stopColor="var(--day-meadow-near)" stopOpacity={1} />
+          <stop offset="100%" stopColor="var(--day-meadow-near)" stopOpacity={1} />
+        </linearGradient>
+
+        {/* NIGHT rolling deep moonlit hills */}
+        <linearGradient
+          id="meadow-hill-far-night"
+          gradientUnits="userSpaceOnUse"
+          x1="0"
+          y1="520"
+          x2="0"
+          y2="920"
+        >
+          <stop offset="0%" stopColor="var(--night-meadow-far)" stopOpacity={0.97} />
+          <stop offset="100%" stopColor="var(--night-meadow-mid)" stopOpacity={1} />
+        </linearGradient>
+
+        <linearGradient
+          id="meadow-hill-mid-night"
+          gradientUnits="userSpaceOnUse"
+          x1="0"
+          y1="580"
+          x2="0"
+          y2="960"
+        >
+          <stop offset="0%" stopColor="var(--night-meadow-mid)" stopOpacity={0.98} />
+          <stop offset="100%" stopColor="var(--night-meadow-near)" stopOpacity={1} />
+        </linearGradient>
+
+        <linearGradient
+          id="meadow-hill-near-night"
+          gradientUnits="userSpaceOnUse"
+          x1="0"
+          y1="660"
+          x2="0"
+          y2="1080"
+        >
+          <stop offset="0%" stopColor="var(--night-meadow-near)" stopOpacity={1} />
+          <stop offset="100%" stopColor="var(--night-meadow-near)" stopOpacity={1} />
         </linearGradient>
       </defs>
 
-      {/* Edge-to-edge atmospheric sky wash spanning portrait mobile and ultrawide desktop */}
-      <rect x={-1400} y={-1600} width={3600} height={4200} fill="url(#meadow-sky-grad)" />
+      {/* Smoothly crossfading Day sky (base) + Night sky (overlay) */}
+      <rect x={-1400} y={-1600} width={3600} height={4200} fill="url(#meadow-sky-day)" />
+      <rect
+        className="night-atmosphere-layer"
+        x={-1400}
+        y={-1600}
+        width={3600}
+        height={4200}
+        fill="url(#meadow-sky-night)"
+      />
 
-      {/* Nocturnal starlight field (smoothly fades in during Dark mode) */}
+      {/* Nocturnal starlight field (gently fades in during dusk, fades out at dawn) */}
       <g className="meadow-stars">
         {meadow.stars.map((star) => (
           <circle
@@ -212,7 +277,7 @@ export function MeadowBackdrop({ theme, registerMeadowLayer }: MeadowBackdropPro
             cx={star.cx}
             cy={star.cy}
             r={star.r}
-            fill="var(--accent-hover)"
+            fill="var(--sun-core)"
             style={{ animationDelay: `${star.delaySec.toFixed(2)}s` }}
           />
         ))}
@@ -228,9 +293,9 @@ export function MeadowBackdrop({ theme, registerMeadowLayer }: MeadowBackdropPro
           <defs>
             <radialGradient id="meadow-moon-halo" cx="50%" cy="50%" r="50%">
               <stop offset="0%" stopColor="var(--bg-secondary)" stopOpacity={0.78} />
-              <stop offset="32%" stopColor="var(--accent-hover)" stopOpacity={0.28} />
-              <stop offset="72%" stopColor="var(--accent-hover)" stopOpacity={0.07} />
-              <stop offset="100%" stopColor="var(--accent-hover)" stopOpacity={0} />
+              <stop offset="32%" stopColor="var(--sun-core)" stopOpacity={0.26} />
+              <stop offset="72%" stopColor="var(--sun-core)" stopOpacity={0.07} />
+              <stop offset="100%" stopColor="var(--sun-core)" stopOpacity={0} />
             </radialGradient>
           </defs>
           <circle cx={0} cy={0} r={145} fill="url(#meadow-moon-halo)" />
@@ -241,47 +306,47 @@ export function MeadowBackdrop({ theme, registerMeadowLayer }: MeadowBackdropPro
           <circle cx={6} cy={-11} r={3.2} fill="var(--border-subtle)" fillOpacity={0.4} />
         </g>
 
-        {/* SUN (bottom of wheel -> rises from left hills into upper-left sky on Day, sets right on Night) */}
+        {/* SUN (bottom of wheel -> uniform soft light-yellow disc matching the moon's gentle softness) */}
         <g
           data-theme="light"
           transform={`translate(${ORBIT_PIVOT_X}, ${ORBIT_PIVOT_Y + ORBIT_RADIUS})`}
         >
           <defs>
             <radialGradient id="meadow-sun-halo" cx="50%" cy="50%" r="50%">
-              <stop offset="0%" stopColor="var(--bg-secondary)" stopOpacity={0.95} />
-              <stop offset="28%" stopColor="var(--accent-hover)" stopOpacity={0.45} />
-              <stop offset="65%" stopColor="var(--status-warning)" stopOpacity={0.14} />
-              <stop offset="100%" stopColor="var(--accent-hover)" stopOpacity={0} />
-            </radialGradient>
-            <radialGradient id="meadow-sun-core" cx="40%" cy="40%" r="60%">
-              <stop offset="0%" stopColor="var(--bg-secondary)" stopOpacity={1} />
-              <stop offset="72%" stopColor="var(--accent-hover)" stopOpacity={0.85} />
-              <stop offset="100%" stopColor="var(--status-warning)" stopOpacity={0.9} />
+              <stop offset="0%" stopColor="var(--sun-core)" stopOpacity={0.9} />
+              <stop offset="30%" stopColor="var(--sun-halo)" stopOpacity={0.44} />
+              <stop offset="68%" stopColor="var(--sun-halo)" stopOpacity={0.12} />
+              <stop offset="100%" stopColor="var(--sun-halo)" stopOpacity={0} />
             </radialGradient>
           </defs>
           <circle cx={0} cy={0} r={175} fill="url(#meadow-sun-halo)" />
-          {/* Soft radiant sunbeams */}
+          {/* Soft pale-yellow sunbeams */}
           {SUN_RAY_ANGLES.map((angle) => (
             <line
               key={angle}
               x1={0}
               y1={-40}
               x2={0}
-              y2={-56}
+              y2={-54}
               transform={`rotate(${angle})`}
-              stroke="var(--bg-secondary)"
+              stroke="var(--sun-core)"
               strokeWidth={3}
               strokeLinecap="round"
-              strokeOpacity={0.65}
+              strokeOpacity={0.78}
             />
           ))}
-          <circle cx={0} cy={0} r={31} fill="url(#meadow-sun-core)" />
+          <circle cx={0} cy={0} r={31} fill="var(--sun-core)" fillOpacity={0.98} />
         </g>
       </g>
 
-      {/* FAR MEADOW LAYER (subtle depth parallax) */}
+      {/* FAR MEADOW LAYER (Day base + smoothly crossfading Night overlay) */}
       <g ref={(el) => registerMeadowLayer('far', el)}>
-        <path d={meadow.farHillPathD} fill="url(#meadow-hill-far)" />
+        <path d={meadow.farHillPathD} fill="url(#meadow-hill-far-day)" />
+        <path
+          className="night-atmosphere-layer"
+          d={meadow.farHillPathD}
+          fill="url(#meadow-hill-far-night)"
+        />
         {farBlooms.map((bloom) => (
           <MeadowLilyBlossom key={bloom.id} bloom={bloom} />
         ))}
@@ -289,7 +354,12 @@ export function MeadowBackdrop({ theme, registerMeadowLayer }: MeadowBackdropPro
 
       {/* MID MEADOW LAYER */}
       <g ref={(el) => registerMeadowLayer('mid', el)}>
-        <path d={meadow.midHillPathD} fill="url(#meadow-hill-mid)" />
+        <path d={meadow.midHillPathD} fill="url(#meadow-hill-mid-day)" />
+        <path
+          className="night-atmosphere-layer"
+          d={meadow.midHillPathD}
+          fill="url(#meadow-hill-mid-night)"
+        />
         {midBlooms.map((bloom) => (
           <MeadowLilyBlossom key={bloom.id} bloom={bloom} />
         ))}
@@ -297,14 +367,34 @@ export function MeadowBackdrop({ theme, registerMeadowLayer }: MeadowBackdropPro
 
       {/* NEAR MEADOW LAYER */}
       <g ref={(el) => registerMeadowLayer('near', el)}>
-        <path d={meadow.nearHillPathD} fill="url(#meadow-hill-near)" />
+        <path d={meadow.nearHillPathD} fill="url(#meadow-hill-near-day)" />
+        <path
+          className="night-atmosphere-layer"
+          d={meadow.nearHillPathD}
+          fill="url(#meadow-hill-near-night)"
+        />
         {nearBlooms.map((bloom) => (
           <MeadowLilyBlossom key={bloom.id} bloom={bloom} />
         ))}
       </g>
 
-      {/* Soft atmospheric veil behind the floating bouquet for effortless visual hierarchy */}
-      <ellipse cx={400} cy={410} rx={360} ry={320} fill="url(#meadow-hero-mist)" />
+      {/* Soft atmospheric veil behind the floating bouquet (crossfading smoothly Day <-> Night) */}
+      <ellipse
+        className="day-atmosphere-layer"
+        cx={400}
+        cy={410}
+        rx={360}
+        ry={320}
+        fill="url(#meadow-hero-mist-day)"
+      />
+      <ellipse
+        className="night-atmosphere-layer"
+        cx={400}
+        cy={410}
+        rx={360}
+        ry={320}
+        fill="url(#meadow-hero-mist-night)"
+      />
     </g>
   );
 }

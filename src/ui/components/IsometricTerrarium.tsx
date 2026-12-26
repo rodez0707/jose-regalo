@@ -47,7 +47,7 @@ interface TerrariumBackProps {
 
 export function TerrariumBack({ geometry }: TerrariumBackProps) {
   return (
-    <g aria-hidden="true">
+    <g className="terrarium-smooth" aria-hidden="true">
       {/* Soft rounded levitating halo ring beneath the ceramic planter */}
       <path
         data-anim="terrarium-halo"
@@ -109,7 +109,7 @@ interface TerrariumFrontProps {
 
 export function TerrariumFront({ geometry }: TerrariumFrontProps) {
   return (
-    <g aria-hidden="true">
+    <g className="terrarium-smooth" aria-hidden="true">
       {/* Soft unified rounded ceramic body backdrop so facet seams stay silky smooth */}
       <path
         d={geometry.lowerShellPathD}

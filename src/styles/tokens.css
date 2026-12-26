@@ -15,7 +15,7 @@
   --status-warning: #B45309;
   --status-error: #B91C1C;
 
-  /* Atmospheric sky & apple-green meadow tokens (Day) */
+  /* Active atmosphere tokens (Day) */
   --sky-top: #74C0F0;
   --sky-mid: #A8DBF8;
   --sky-horizon: #DDF3FF;
@@ -23,6 +23,22 @@
   --meadow-mid: #86CE38;
   --meadow-near: #6BB824;
   --meadow-stem: #3F8A1E;
+
+  /* Crossfade sky, meadow & celestial palette tokens */
+  --day-sky-top: #74C0F0;
+  --day-sky-mid: #A8DBF8;
+  --day-sky-horizon: #DDF3FF;
+  --day-meadow-far: #A4DF5D;
+  --day-meadow-mid: #86CE38;
+  --day-meadow-near: #6BB824;
+  --night-sky-top: #040B1A;
+  --night-sky-mid: #081834;
+  --night-sky-horizon: #112A56;
+  --night-meadow-far: #10323B;
+  --night-meadow-mid: #144340;
+  --night-meadow-near: #0E3133;
+  --sun-core: #FFF5B8;
+  --sun-halo: #FFE885;
 }
 
 [data-theme='dark'] {
@@ -41,7 +57,7 @@
   --status-warning: #F59E0B;
   --status-error: #EF4444;
 
-  /* Atmospheric deep midnight-blue sky & nocturnal meadow tokens (Night) */
+  /* Active atmosphere tokens (Night) */
   --sky-top: #040B1A;
   --sky-mid: #081834;
   --sky-horizon: #112A56;
