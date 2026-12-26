@@ -1,6 +1,6 @@
 import { useCallback, useRef, useState } from 'react';
 import gsap from 'gsap';
-import { SCENE_HEIGHT, SCENE_WIDTH } from '../../domain/springPhysics';
+import { useResponsiveViewBox } from '../../application/useResponsiveViewBox';
 import type { ThemeMode, WelcomeCopy } from '../../domain/types';
 import { MeadowBackdrop } from './MeadowBackdrop';
 
@@ -53,6 +53,7 @@ export function WelcomeScreen({
   onToggleTheme,
   onEnter,
 }: WelcomeScreenProps) {
+  const { viewBox, isPortrait } = useResponsiveViewBox();
   const [isEntering, setIsEntering] = useState(false);
 
   const heroContentRef = useRef<HTMLDivElement | null>(null);
@@ -213,82 +214,86 @@ export function WelcomeScreen({
       <svg
         ref={skySvgRef}
         className="pointer-events-none fixed inset-0 h-full w-full"
-        viewBox={`0 0 ${SCENE_WIDTH} ${SCENE_HEIGHT}`}
+        viewBox={viewBox}
         preserveAspectRatio="xMidYMid meet"
         aria-hidden="true"
       >
         <MeadowBackdrop registerMeadowLayer={registerMeadowLayer} />
 
         {/* Left foreground garden entrance foliage (parts left as you enter) */}
-        <g ref={leftFoliageRef}>
-          <path
-            d="M -140 880 C -40 700, 40 590, 125 495 C 95 625, 30 745, -45 880 Z"
-            fill="var(--meadow-stem)"
-            fillOpacity={0.72}
-          />
-          <path
-            d="M -90 890 C -10 760, 75 680, 175 620 C 110 725, 45 805, -10 890 Z"
-            fill="var(--status-success)"
-            fillOpacity={0.78}
-          />
-          <path
-            d="M -180 860 C -95 660, -10 535, 72 440"
-            fill="none"
-            stroke="var(--meadow-stem)"
-            strokeWidth={6}
-            strokeLinecap="round"
-            strokeOpacity={0.75}
-          />
-          <ForegroundGardenLily
-            x={76}
-            y={442}
-            scale={1.12}
-            rotateDeg={22}
-            petalToken="var(--bg-secondary)"
-          />
-          <ForegroundGardenLily
-            x={152}
-            y={614}
-            scale={0.86}
-            rotateDeg={36}
-            petalToken="var(--accent-hover)"
-          />
+        <g transform={isPortrait ? 'translate(135, 35)' : undefined}>
+          <g ref={leftFoliageRef}>
+            <path
+              d="M -140 880 C -40 700, 40 590, 125 495 C 95 625, 30 745, -45 880 Z"
+              fill="var(--meadow-stem)"
+              fillOpacity={0.72}
+            />
+            <path
+              d="M -90 890 C -10 760, 75 680, 175 620 C 110 725, 45 805, -10 890 Z"
+              fill="var(--status-success)"
+              fillOpacity={0.78}
+            />
+            <path
+              d="M -180 860 C -95 660, -10 535, 72 440"
+              fill="none"
+              stroke="var(--meadow-stem)"
+              strokeWidth={6}
+              strokeLinecap="round"
+              strokeOpacity={0.75}
+            />
+            <ForegroundGardenLily
+              x={76}
+              y={442}
+              scale={1.12}
+              rotateDeg={22}
+              petalToken="var(--bg-secondary)"
+            />
+            <ForegroundGardenLily
+              x={152}
+              y={614}
+              scale={0.86}
+              rotateDeg={36}
+              petalToken="var(--accent-hover)"
+            />
+          </g>
         </g>
 
         {/* Right foreground garden entrance foliage (parts right as you enter) */}
-        <g ref={rightFoliageRef}>
-          <path
-            d="M 940 880 C 840 700, 760 590, 675 495 C 705 625, 770 745, 845 880 Z"
-            fill="var(--meadow-stem)"
-            fillOpacity={0.72}
-          />
-          <path
-            d="M 890 890 C 810 760, 725 680, 625 620 C 690 725, 755 805, 810 890 Z"
-            fill="var(--status-success)"
-            fillOpacity={0.78}
-          />
-          <path
-            d="M 980 860 C 895 660, 810 535, 728 440"
-            fill="none"
-            stroke="var(--meadow-stem)"
-            strokeWidth={6}
-            strokeLinecap="round"
-            strokeOpacity={0.75}
-          />
-          <ForegroundGardenLily
-            x={724}
-            y={442}
-            scale={1.12}
-            rotateDeg={-22}
-            petalToken="var(--status-error)"
-          />
-          <ForegroundGardenLily
-            x={648}
-            y={614}
-            scale={0.86}
-            rotateDeg={-36}
-            petalToken="var(--status-warning)"
-          />
+        <g transform={isPortrait ? 'translate(-135, 35)' : undefined}>
+          <g ref={rightFoliageRef}>
+            <path
+              d="M 940 880 C 840 700, 760 590, 675 495 C 705 625, 770 745, 845 880 Z"
+              fill="var(--meadow-stem)"
+              fillOpacity={0.72}
+            />
+            <path
+              d="M 890 890 C 810 760, 725 680, 625 620 C 690 725, 755 805, 810 890 Z"
+              fill="var(--status-success)"
+              fillOpacity={0.78}
+            />
+            <path
+              d="M 980 860 C 895 660, 810 535, 728 440"
+              fill="none"
+              stroke="var(--meadow-stem)"
+              strokeWidth={6}
+              strokeLinecap="round"
+              strokeOpacity={0.75}
+            />
+            <ForegroundGardenLily
+              x={724}
+              y={442}
+              scale={1.12}
+              rotateDeg={-22}
+              petalToken="var(--status-error)"
+            />
+            <ForegroundGardenLily
+              x={648}
+              y={614}
+              scale={0.86}
+              rotateDeg={-36}
+              petalToken="var(--status-warning)"
+            />
+          </g>
         </g>
       </svg>
 

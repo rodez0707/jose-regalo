@@ -48,19 +48,20 @@ const MEADOW_BLOSSOM_TOKENS: readonly CssColorToken[] = [
 
 /**
  * Generates an atmospheric rolling flower-field landscape in SVG coordinates.
- * Spans x = -1100..1900 so the meadow fills edge-to-edge even on ultrawide displays.
+ * Extends far horizontally (-1400..2200) and vertically (down to y=2600, stars up to y=-560)
+ * so both ultrawide desktops and tall portrait mobile screens render edge-to-edge without cutoffs.
  */
 export function generateMeadowGeometry(): MeadowSceneGeometry {
   const rand = seededRandom(90817);
 
   const farHillPathD =
-    'M -1200 1040 L -1200 572 C -700 508, -220 506, 260 548 C 660 584, 1200 504, 2000 564 L 2000 1040 Z';
+    'M -1400 2600 L -1400 572 C -720 508, -220 506, 260 548 C 660 584, 1240 504, 2200 564 L 2200 2600 Z';
 
   const midHillPathD =
-    'M -1200 1040 L -1200 644 C -680 584, -180 656, 360 620 C 780 592, 1340 576, 2000 642 L 2000 1040 Z';
+    'M -1400 2600 L -1400 644 C -680 584, -180 656, 360 620 C 780 592, 1360 576, 2200 642 L 2200 2600 Z';
 
   const nearHillPathD =
-    'M -1200 1040 L -1200 722 C -640 666, -120 742, 410 706 C 840 676, 1380 680, 2000 726 L 2000 1040 Z';
+    'M -1400 2600 L -1400 722 C -640 666, -120 742, 410 706 C 840 676, 1400 680, 2200 726 L 2200 2600 Z';
 
   const blooms: MeadowBloomSilhouette[] = [];
 
@@ -82,21 +83,24 @@ export function generateMeadowGeometry(): MeadowSceneGeometry {
     maxHeight: number;
     minScale: number;
     maxScale: number;
+    yJitterMax: number;
   }[] = [
-    { layer: 'far', count: 28, minHeight: 26, maxHeight: 46, minScale: 0.45, maxScale: 0.68 },
-    { layer: 'mid', count: 30, minHeight: 42, maxHeight: 74, minScale: 0.68, maxScale: 0.98 },
-    { layer: 'near', count: 26, minHeight: 58, maxHeight: 94, minScale: 0.9, maxScale: 1.24 },
+    { layer: 'far', count: 30, minHeight: 26, maxHeight: 46, minScale: 0.45, maxScale: 0.68, yJitterMax: 24 },
+    { layer: 'mid', count: 34, minHeight: 42, maxHeight: 74, minScale: 0.68, maxScale: 0.98, yJitterMax: 32 },
+    { layer: 'near', count: 36, minHeight: 54, maxHeight: 92, minScale: 0.88, maxScale: 1.22, yJitterMax: 185 },
   ];
 
   layerConfigs.forEach((cfg) => {
     for (let i = 0; i < cfg.count; i += 1) {
       const rawX = -1050 + ((i + 0.25 + rand() * 0.5) / cfg.count) * 2900;
+      const baseYOffset = 8 + rand() * cfg.yJitterMax;
       let baseX = rawX;
-      if (cfg.layer === 'near' && Math.abs(baseX - 400) < 120) {
-        baseX = baseX < 400 ? baseX - 115 : baseX + 115;
+      // Keep the upper near-crest right under the floating planter calm while allowing lower mobile foreground blooms
+      if (cfg.layer === 'near' && baseYOffset < 64 && Math.abs(baseX - 400) < 115) {
+        baseX = baseX < 400 ? baseX - 110 : baseX + 110;
       }
 
-      const baseY = evalHillY(cfg.layer, baseX) + 8 + rand() * 22;
+      const baseY = evalHillY(cfg.layer, baseX) + baseYOffset;
       const height = cfg.minHeight + rand() * (cfg.maxHeight - cfg.minHeight);
       const lean = (rand() - 0.5) * 26;
       const headX = baseX + lean;
@@ -121,13 +125,13 @@ export function generateMeadowGeometry(): MeadowSceneGeometry {
     }
   });
 
-  // Soft celestial stars spanning ultrawide sky
+  // Soft celestial stars spanning both ultrawide desktop and tall portrait mobile skies
   const stars: MeadowStar[] = [];
-  for (let i = 0; i < 42; i += 1) {
+  for (let i = 0; i < 64; i += 1) {
     stars.push({
       id: `star-${i}`,
       cx: -1000 + rand() * 2800,
-      cy: 30 + rand() * 350,
+      cy: -420 + rand() * 820,
       r: 1 + rand() * 1.9,
       delaySec: -(rand() * 4),
     });

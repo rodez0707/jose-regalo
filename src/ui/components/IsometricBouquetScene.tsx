@@ -3,8 +3,8 @@ import {
   MAX_BURST_PARTICLES,
   type UseBouquetEngineResult,
 } from '../../application/useBouquetEngine';
+import { useResponsiveViewBox } from '../../application/useResponsiveViewBox';
 import { generateTerrariumGeometry } from '../../domain/isometric';
-import { SCENE_HEIGHT, SCENE_WIDTH } from '../../domain/springPhysics';
 import type { BouquetConfig, FlowerDefinition } from '../../domain/types';
 import { IsometricFlower } from './IsometricFlower';
 import {
@@ -27,6 +27,7 @@ export function IsometricBouquetScene({
   engine,
   discoveredIds,
 }: IsometricBouquetSceneProps) {
+  const { viewBox } = useResponsiveViewBox();
   const terrariumGeometry = useMemo(() => generateTerrariumGeometry(400, 538), []);
 
   const sortedFlowers = useMemo<readonly FlowerDefinition[]>(
@@ -38,7 +39,7 @@ export function IsometricBouquetScene({
     <svg
       ref={engine.svgRef}
       className="bouquet-canvas"
-      viewBox={`0 0 ${SCENE_WIDTH} ${SCENE_HEIGHT}`}
+      viewBox={viewBox}
       preserveAspectRatio="xMidYMid meet"
       role="img"
       aria-label="Ramo de lirios interactivo sobre un campo de flores"
