@@ -86,6 +86,10 @@ export function DedicationCard({ flower, palette, onClose }: DedicationCardProps
 
   const { dedication } = flower;
 
+  const resolvedPhotoSrc = dedication.photoSrc
+    ? `${import.meta.env.BASE_URL}${dedication.photoSrc.replace(/^\//, '')}`
+    : '';
+
   return (
     <div
       className="dedication-backdrop-enter fixed inset-0 z-30 flex items-center justify-center p-4 sm:p-6"
@@ -133,9 +137,9 @@ export function DedicationCard({ flower, palette, onClose }: DedicationCardProps
           >
             <div className="photocard-frame p-3 pb-8">
               <div className="photocard-well relative aspect-square w-full overflow-hidden">
-                {!imageFailed && dedication.photoSrc ? (
+                {!imageFailed && resolvedPhotoSrc ? (
                   <img
-                    src={dedication.photoSrc}
+                    src={resolvedPhotoSrc}
                     alt={dedication.photoAlt}
                     className="h-full w-full object-cover"
                     onError={() => setImageFailed(true)}

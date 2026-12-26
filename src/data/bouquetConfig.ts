@@ -247,7 +247,7 @@ export const BOUQUET_CONFIG: BouquetConfig = {
         date: '19 Ago 2025',
         story:
           'Hay recuerdos que se quedan para siempre como un ramo que nunca se marchita. Este es uno de esos días que llevo guardado con todo mi cariño para revivirlo cada vez que vuelvas aquí.',
-        photoSrc: '/recuerdos/recuerdo-3.jpg',
+        photoSrc: '/recuerdos/5005839651587165531.jpg',
         photoAlt: 'Foto del recuerdo: El día que todo floreció',
         photoCaption: 'Recuerdo III',
       },
