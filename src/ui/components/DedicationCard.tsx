@@ -125,10 +125,10 @@ export function DedicationCard({ flower, palette, onClose }: DedicationCardProps
             </div>
           </figure>
 
-          {/* RIGHT (Desktop) / BOTTOM (Mobile): Centered on phone, left-aligned on desktop */}
-          <div className="memory-content-enter flex min-w-0 flex-col items-center text-center md:items-start md:pr-8 md:text-left">
-            {/* Row 1: Memory Name + purely visual Date button beside it */}
-            <header className="flex flex-wrap items-center justify-center gap-2.5 md:justify-start md:gap-3">
+          {/* RIGHT (Desktop) / BOTTOM (Mobile): Title + date stacked & centered on phone, body justified */}
+          <div className="memory-content-enter flex min-w-0 flex-col items-center md:items-start md:pr-8">
+            {/* Row 1: Memory Name + Date centered below title on phone, beside title on desktop */}
+            <header className="flex w-full flex-col items-center gap-2.5 text-center md:flex-row md:flex-wrap md:items-center md:justify-start md:gap-3 md:text-left">
               <h2
                 id="memory-title"
                 className="text-2xl font-bold leading-snug tracking-tight sm:text-3xl"
@@ -167,9 +167,9 @@ export function DedicationCard({ flower, palette, onClose }: DedicationCardProps
               aria-hidden="true"
             />
 
-            {/* Row 2: Memory Story */}
+            {/* Row 2: Memory Story — justified on phone, left-aligned on desktop */}
             <p
-              className="text-base leading-7 font-normal sm:text-[17px] md:text-base md:leading-8"
+              className="w-full text-justify text-base leading-7 font-normal sm:text-[17px] md:text-left md:text-base md:leading-8"
               style={{ color: 'var(--text-secondary)' }}
             >
               {dedication.story}
