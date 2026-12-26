@@ -30,8 +30,8 @@ export function InteractionHint({
         >
           {showProgress
             ? discoveredCount >= totalDedications
-              ? `Has descubierto las ${totalDedications} dedicatorias del ramo`
-              : `${discoveredCount} de ${totalDedications} dedicatorias descubiertas · Toca los lirios brillantes`
+              ? `Has descubierto los ${totalDedications} recuerdos del ramo`
+              : `${discoveredCount} de ${totalDedications} recuerdos descubiertos · Toca los lirios brillantes`
             : defaultHint}
         </p>
       </div>

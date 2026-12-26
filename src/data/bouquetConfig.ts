@@ -179,11 +179,13 @@ export const BOUQUET_CONFIG: BouquetConfig = {
         { id: 'leaf-hl-2', t: 0.64, side: 1, length: 40, width: 11, angleOffsetDeg: 22 },
       ],
       dedication: {
-        badge: 'LIRIO I · LUZ DE MAÑANA',
-        title: 'Por cada instante que iluminas',
-        subtitle: 'Lirio Dorado',
-        body: 'Hay personas que llegan con suavidad y, sin hacer ruido, llenan todo el campo de color. Gracias por tu calma, tu risa sincera y esa manera tan bonita de hacer que lo cotidiano florezca.',
-        signature: 'Con todo mi cariño',
+        title: 'Nuestra primera tarde juntos',
+        date: '14 Feb 2025',
+        story:
+          'Aún recuerdo la luz de esa tarde y cómo el tiempo pasó sin que nos diéramos cuenta. Entre risas suaves y miradas cómplices, entendí que los momentos más simples contigo se vuelven inolvidables.',
+        photoSrc: '/recuerdos/recuerdo-1.jpg',
+        photoAlt: 'Foto del recuerdo: Nuestra primera tarde juntos',
+        photoCaption: 'Recuerdo I',
       },
     },
 
@@ -209,11 +211,13 @@ export const BOUQUET_CONFIG: BouquetConfig = {
         { id: 'leaf-hr-2', t: 0.65, side: -1, length: 38, width: 11, angleOffsetDeg: -20 },
       ],
       dedication: {
-        badge: 'LIRIO II · PRADERA NOCTURNA',
-        title: 'Incluso en la noche, floreces',
-        subtitle: 'Lirio Ámbar',
-        body: 'Este campo de lirios guarda su propia luz para recordarte que, incluso en los días largos o silenciosos, siempre llevas dentro una chispa suave capaz de encenderlo todo de nuevo.',
-        signature: 'Siempre aquí para ti',
+        title: 'Bajo el cielo de esa noche',
+        date: '22 May 2025',
+        story:
+          'Cuando cayó la noche y todo quedó en calma, bastó una conversación tuya para iluminarlo todo. Guardo este instante como uno de esos refugios a los que siempre quiero volver.',
+        photoSrc: '/recuerdos/recuerdo-2.jpg',
+        photoAlt: 'Foto del recuerdo: Bajo el cielo de esa noche',
+        photoCaption: 'Recuerdo II',
       },
     },
 
@@ -239,11 +243,13 @@ export const BOUQUET_CONFIG: BouquetConfig = {
         { id: 'leaf-hc-2', t: 0.56, side: 1, length: 54, width: 14, angleOffsetDeg: 28 },
       ],
       dedication: {
-        badge: 'LIRIO III · PROMESA ETERNA',
-        title: 'Un ramo de lirios para quedarse',
-        subtitle: 'Lirio Imperial Central',
-        body: 'Los lirios reales se despiden en unos días, así que quise regalarte un ramo que siga abriéndose cada vez que lo toques. Vuelve a este jardín siempre que quieras recordar lo especial que eres.',
-        signature: 'Para ti, hoy y siempre',
+        title: 'El día que todo floreció',
+        date: '19 Ago 2025',
+        story:
+          'Hay recuerdos que se quedan para siempre como un ramo que nunca se marchita. Este es uno de esos días que llevo guardado con todo mi cariño para revivirlo cada vez que vuelvas aquí.',
+        photoSrc: '/recuerdos/recuerdo-3.jpg',
+        photoAlt: 'Foto del recuerdo: El día que todo floreció',
+        photoCaption: 'Recuerdo III',
       },
     },
   ],

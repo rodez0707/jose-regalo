@@ -44,11 +44,12 @@ export interface FlowerPalette {
 }
 
 export interface DedicationMessage {
-  readonly badge: string;
   readonly title: string;
-  readonly subtitle: string;
-  readonly body: string;
-  readonly signature: string;
+  readonly date: string;
+  readonly story: string;
+  readonly photoSrc: string;
+  readonly photoAlt: string;
+  readonly photoCaption?: string;
 }
 
 export interface LeafConfig {

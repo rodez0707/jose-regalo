@@ -1,0 +1,8 @@
+Coloca aquí las fotos de tus recuerdos para los 3 lirios principales:
+
+- recuerdo-1.jpg  (Lirio Dorado - izquierda)
+- recuerdo-2.jpg  (Lirio Ámbar - derecha)
+- recuerdo-3.jpg  (Lirio Imperial - centro)
+
+Si usas otro formato (.png, .webp, .jpeg) o nombre de archivo,
+actualiza el campo `photoSrc` de cada recuerdo en `src/data/bouquetConfig.ts`.
