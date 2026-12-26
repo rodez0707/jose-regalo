@@ -244,6 +244,17 @@ export function createBouquetAnimationController(
     const bloomWrapper = svgRoot.querySelector<SVGGElement>(`[data-anim="pulse-${flowerId}"]`);
     const ripple = svgRoot.querySelector<SVGCircleElement>(`[data-anim="ripple-${flowerId}"]`);
 
+    if (bloomWrapper) {
+      bloomWrapper.removeAttribute('transform');
+      bloomWrapper.removeAttribute('data-svg-origin');
+      gsap.set(bloomWrapper, { clearProps: 'transform' });
+    }
+    if (ripple) {
+      ripple.removeAttribute('transform');
+      ripple.removeAttribute('data-svg-origin');
+      gsap.set(ripple, { clearProps: 'transform' });
+    }
+
     const pulseTl = gsap.timeline();
 
     if (bloomWrapper) {
@@ -252,7 +263,7 @@ export function createBouquetAnimationController(
         { scale: 1, transformOrigin: '50% 50%' },
         {
           scale: 1.15,
-          duration: 0.18,
+          duration: 0.16,
           ease: 'power2.out',
         },
         0,
@@ -261,10 +272,14 @@ export function createBouquetAnimationController(
         bloomWrapper,
         {
           scale: 1,
-          duration: 0.72,
-          ease: 'elastic.out(1.15, 0.45)',
+          duration: 0.62,
+          ease: 'elastic.out(1.1, 0.5)',
+          onComplete: () => {
+            bloomWrapper.removeAttribute('transform');
+            gsap.set(bloomWrapper, { clearProps: 'transform' });
+          },
         },
-        0.18,
+        0.16,
       );
     }
 
@@ -275,7 +290,7 @@ export function createBouquetAnimationController(
         {
           scale: 2.15,
           opacity: 0,
-          duration: 0.68,
+          duration: 0.65,
           ease: 'power2.out',
         },
         0,

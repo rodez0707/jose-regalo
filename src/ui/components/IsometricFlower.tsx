@@ -1,4 +1,4 @@
-import { useMemo, useRef } from 'react';
+import { useMemo } from 'react';
 import type { KeyboardEvent, PointerEvent } from 'react';
 import {
   computeDynamicStem,
@@ -16,10 +16,12 @@ export interface IsometricFlowerProps {
   readonly registerBloom: (flowerId: string, el: SVGGElement | null) => void;
   readonly registerGlow: (flowerId: string, el: SVGCircleElement | null) => void;
   readonly registerLeaf: (flowerId: string, leafId: string, el: SVGGElement | null) => void;
+  readonly onFlowerPointerDown: (
+    flower: FlowerDefinition,
+    event: PointerEvent<SVGGElement>,
+  ) => void;
   readonly onActivate: (flower: FlowerDefinition) => void;
 }
-
-const TAP_DRAG_THRESHOLD_PX = 14;
 
 export function IsometricFlower({
   flower,
@@ -30,9 +32,9 @@ export function IsometricFlower({
   registerBloom,
   registerGlow,
   registerLeaf,
+  onFlowerPointerDown,
   onActivate,
 }: IsometricFlowerProps) {
-  const pointerDownPosRef = useRef<{ x: number; y: number } | null>(null);
 
   const initialStem = useMemo(
     () =>
@@ -73,18 +75,7 @@ export function IsometricFlower({
   const glowGradId = `lily-glow-${flower.id}`;
 
   const handleHitPointerDown = (event: PointerEvent<SVGGElement>) => {
-    pointerDownPosRef.current = { x: event.clientX, y: event.clientY };
-  };
-
-  const handleHitPointerUp = (event: PointerEvent<SVGGElement>) => {
-    const start = pointerDownPosRef.current;
-    pointerDownPosRef.current = null;
-    if (!start) return;
-
-    const dist = Math.hypot(event.clientX - start.x, event.clientY - start.y);
-    if (dist <= TAP_DRAG_THRESHOLD_PX) {
-      onActivate(flower);
-    }
+    onFlowerPointerDown(flower, event);
   };
 
   const handleKeyDown = (event: KeyboardEvent<SVGGElement>) => {
@@ -259,23 +250,22 @@ export function IsometricFlower({
           </g>
         )}
 
-        {/* Spring bloom scale wrapper */}
-        <g ref={(el) => registerBloom(flower.id, el)}>
-          {/* GSAP elastic tap pulse wrapper + interactive hit region */}
-          <g
-            data-anim={`pulse-${flower.id}`}
-            className="flower-interactive-hit"
-            role="button"
-            tabIndex={hasDedication ? 0 : -1}
-            aria-label={
-              hasDedication
-                ? `${flower.label} — abrir dedicatoria`
-                : `${flower.label} — interactuar con lirio`
-            }
-            onPointerDown={handleHitPointerDown}
-            onPointerUp={handleHitPointerUp}
-            onKeyDown={handleKeyDown}
-          >
+        {/* Spring bloom scale wrapper + stable interactive hit container (untouched by GSAP pulse) */}
+        <g
+          ref={(el) => registerBloom(flower.id, el)}
+          className="flower-interactive-hit"
+          role="button"
+          tabIndex={hasDedication ? 0 : -1}
+          aria-label={
+            hasDedication
+              ? `${flower.label} — abrir dedicatoria`
+              : `${flower.label} — interactuar con lirio`
+          }
+          onPointerDown={handleHitPointerDown}
+          onKeyDown={handleKeyDown}
+        >
+          {/* GSAP elastic tap pulse wrapper */}
+          <g data-anim={`pulse-${flower.id}`}>
             {/* Soft rounded drop shadow behind the lily bloom */}
             <g transform="translate(4, 7)" opacity={0.11} pointerEvents="none">
               {lilyGeometry.petals.map((petal) => (

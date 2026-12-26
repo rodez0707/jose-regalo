@@ -46,8 +46,9 @@ export function IsometricBouquetScene({
       onPointerMove={engine.handlePointerMove}
       onPointerDown={engine.handlePointerDown}
       onPointerUp={engine.handlePointerUp}
-      onPointerCancel={engine.handlePointerUp}
+      onPointerCancel={engine.handlePointerCancel}
       onPointerLeave={engine.handlePointerLeave}
+      onContextMenu={(event) => event.preventDefault()}
     >
       <defs>
         {/* Warm morning / bioluminescent nocturnal radial aura behind the lily bouquet */}
@@ -126,6 +127,7 @@ export function IsometricBouquetScene({
               registerBloom={engine.registerFlowerBloom}
               registerGlow={engine.registerFlowerGlow}
               registerLeaf={engine.registerLeaf}
+              onFlowerPointerDown={engine.handleFlowerPointerDown}
               onActivate={engine.handleFlowerActivate}
             />
           ))}

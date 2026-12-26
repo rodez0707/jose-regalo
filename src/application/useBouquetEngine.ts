@@ -27,6 +27,13 @@ import {
 } from '../infrastructure/gsapIntroAdapter';
 
 export const MAX_BURST_PARTICLES = 36;
+const TAP_DRAG_THRESHOLD_PX = 24;
+
+interface PendingFlowerTap {
+  readonly flower: FlowerDefinition;
+  readonly startX: number;
+  readonly startY: number;
+}
 
 export interface FlowerDomNodes {
   stemPath: SVGPathElement | null;
@@ -55,8 +62,13 @@ export interface UseBouquetEngineResult {
   readonly registerMeadowLayer: (layer: 'far' | 'mid' | 'near', el: SVGGElement | null) => void;
   readonly handlePointerMove: (event: ReactPointerEvent<SVGSVGElement>) => void;
   readonly handlePointerDown: (event: ReactPointerEvent<SVGSVGElement>) => void;
-  readonly handlePointerUp: () => void;
+  readonly handlePointerUp: (event: ReactPointerEvent<SVGSVGElement>) => void;
+  readonly handlePointerCancel: () => void;
   readonly handlePointerLeave: () => void;
+  readonly handleFlowerPointerDown: (
+    flower: FlowerDefinition,
+    event: ReactPointerEvent<SVGGElement>,
+  ) => void;
   readonly handleFlowerActivate: (flower: FlowerDefinition) => void;
   readonly replayIntro: () => void;
 }
@@ -101,6 +113,7 @@ export function useBouquetEngine({
   });
   const smoothParallaxRef = useRef({ x: 0, y: 0 });
   const lastPointerTimeRef = useRef<number>(0);
+  const pendingTapRef = useRef<PendingFlowerTap | null>(null);
 
   // Ensure every flower has an initialized spring state
   useMemo(() => {
@@ -241,6 +254,16 @@ export function useBouquetEngine({
 
   const handlePointerMove = useCallback(
     (event: ReactPointerEvent<SVGSVGElement>) => {
+      const pending = pendingTapRef.current;
+      if (pending) {
+        const travel = Math.hypot(
+          event.clientX - pending.startX,
+          event.clientY - pending.startY,
+        );
+        if (travel > TAP_DRAG_THRESHOLD_PX) {
+          pendingTapRef.current = null;
+        }
+      }
       updatePointerKinematics(event.clientX, event.clientY, false);
     },
     [updatePointerKinematics],
@@ -253,18 +276,16 @@ export function useBouquetEngine({
     [updatePointerKinematics],
   );
 
-  const handlePointerUp = useCallback(() => {
-    // Decay pointer activity smoothly on touch release so mobile users see spring return
-    pointerRef.current.vx *= 0.25;
-    pointerRef.current.vy *= 0.25;
-    pointerRef.current.active = false;
-  }, []);
-
-  const handlePointerLeave = useCallback(() => {
-    pointerRef.current.active = false;
-    pointerRef.current.vx = 0;
-    pointerRef.current.vy = 0;
-  }, []);
+  const handleFlowerPointerDown = useCallback(
+    (flower: FlowerDefinition, event: ReactPointerEvent<SVGGElement>) => {
+      pendingTapRef.current = {
+        flower,
+        startX: event.clientX,
+        startY: event.clientY,
+      };
+    },
+    [],
+  );
 
   const handleFlowerActivate = useCallback(
     (flower: FlowerDefinition) => {
@@ -286,6 +307,43 @@ export function useBouquetEngine({
     },
     [haptics, onSelectDedication, spawnSparksForFlower],
   );
+
+  const handlePointerUp = useCallback(
+    (event: ReactPointerEvent<SVGSVGElement>) => {
+      const pending = pendingTapRef.current;
+      pendingTapRef.current = null;
+
+      if (pending) {
+        const travel = Math.hypot(
+          event.clientX - pending.startX,
+          event.clientY - pending.startY,
+        );
+        if (travel <= TAP_DRAG_THRESHOLD_PX) {
+          handleFlowerActivate(pending.flower);
+        }
+      }
+
+      // Decay pointer activity smoothly on release so mobile users see spring return
+      pointerRef.current.vx *= 0.25;
+      pointerRef.current.vy *= 0.25;
+      pointerRef.current.active = false;
+    },
+    [handleFlowerActivate],
+  );
+
+  const handlePointerCancel = useCallback(() => {
+    pendingTapRef.current = null;
+    pointerRef.current.vx *= 0.25;
+    pointerRef.current.vy *= 0.25;
+    pointerRef.current.active = false;
+  }, []);
+
+  const handlePointerLeave = useCallback(() => {
+    pendingTapRef.current = null;
+    pointerRef.current.active = false;
+    pointerRef.current.vx = 0;
+    pointerRef.current.vy = 0;
+  }, []);
 
   const replayIntro = useCallback(() => {
     springStatesRef.current.forEach((state) => {
@@ -333,15 +391,22 @@ export function useBouquetEngine({
       pointer.vy *= Math.pow(0.05, dt);
 
       // Update each flower spring, stem Bézier path, leaves, bloom, and glow
+      const pressedFlowerId = pendingTapRef.current?.flower.id ?? null;
+
       for (const flower of config.flowers) {
         const state = springStatesRef.current.get(flower.id);
         const dom = flowerDomMapRef.current.get(flower.id);
         if (!state || !dom) continue;
 
+        // While the user is actively pressing down on this specific flower, pause radial repulsion
+        // so it blooms softly under their finger instead of dodging away before pointerUp
+        const effectivePointer =
+          pressedFlowerId === flower.id ? { ...pointer, active: false } : pointer;
+
         const outcome = stepFlowerSpring(
           state,
           flower,
-          pointer,
+          effectivePointer,
           config.physics,
           dt,
           elapsedSec,
@@ -485,7 +550,9 @@ export function useBouquetEngine({
     handlePointerMove,
     handlePointerDown,
     handlePointerUp,
+    handlePointerCancel,
     handlePointerLeave,
+    handleFlowerPointerDown,
     handleFlowerActivate,
     replayIntro,
   };
