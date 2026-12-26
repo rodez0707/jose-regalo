@@ -7,53 +7,28 @@ export interface DedicationCardProps {
   readonly onClose: () => void;
 }
 
-function PhotocardPlaceholder({
-  accentToken,
-  photoSrc,
-}: {
-  readonly accentToken: string;
-  readonly photoSrc: string;
-}) {
-  const filename = photoSrc.split('/').pop() ?? 'foto.jpg';
-
+function PhotocardPlaceholder() {
   return (
-    <div className="flex h-full w-full flex-col items-center justify-center p-4 text-center">
-      <div
-        className="mb-3 flex h-12 w-12 items-center justify-center rounded-2xl"
-        style={{
-          backgroundColor: 'color-mix(in srgb, var(--bg-secondary) 82%, transparent)',
-          border: '1px solid var(--border-subtle)',
-          color: accentToken,
-        }}
-        aria-hidden="true"
+    <div
+      className="flex h-full w-full items-center justify-center"
+      style={{ color: 'var(--text-muted)' }}
+      aria-hidden="true"
+    >
+      <svg
+        width="28"
+        height="28"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="1.6"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        opacity={0.55}
       >
-        <svg
-          width="22"
-          height="22"
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="currentColor"
-          strokeWidth="1.8"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-        >
-          <rect width="18" height="18" x="3" y="3" rx="3" />
-          <circle cx="9" cy="9" r="2" />
-          <path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21" />
-        </svg>
-      </div>
-      <span
-        className="text-xs font-semibold tracking-wide"
-        style={{ color: 'var(--text-secondary)' }}
-      >
-        Tu foto aquí
-      </span>
-      <span
-        className="mt-1 text-[10px] font-medium break-all"
-        style={{ color: 'var(--text-muted)' }}
-      >
-        public/recuerdos/{filename}
-      </span>
+        <rect width="18" height="18" x="3" y="3" rx="2" />
+        <circle cx="9" cy="9" r="2" />
+        <path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21" />
+      </svg>
     </div>
   );
 }
@@ -85,7 +60,6 @@ export function DedicationCard({ flower, palette, onClose }: DedicationCardProps
   }
 
   const { dedication } = flower;
-
   const resolvedPhotoSrc = dedication.photoSrc
     ? `${import.meta.env.BASE_URL}${dedication.photoSrc.replace(/^\//, '')}`
     : '';
@@ -130,12 +104,12 @@ export function DedicationCard({ flower, palette, onClose }: DedicationCardProps
 
         {/* Responsive layout: stacked on mobile (photocard top, text bottom), split 2-column on desktop */}
         <div className="flex flex-col gap-5 overflow-y-auto md:grid md:grid-cols-[248px_1fr] md:items-center md:gap-7">
-          {/* LEFT (Desktop) / TOP (Mobile): Classic square pure-white photocard frame */}
+          {/* LEFT (Desktop) / TOP (Mobile): Pure classic square white photocard frame with fluid entrance */}
           <figure
             data-theme="light"
-            className="mx-auto w-full max-w-[240px] shrink-0 md:mx-0 md:max-w-none"
+            className="photocard-enter mx-auto w-full max-w-[240px] shrink-0 md:mx-0 md:max-w-none"
           >
-            <div className="photocard-frame p-3 pb-8">
+            <div className="photocard-frame p-3 pb-11">
               <div className="photocard-well relative aspect-square w-full overflow-hidden">
                 {!imageFailed && resolvedPhotoSrc ? (
                   <img
@@ -145,33 +119,14 @@ export function DedicationCard({ flower, palette, onClose }: DedicationCardProps
                     onError={() => setImageFailed(true)}
                   />
                 ) : (
-                  <PhotocardPlaceholder
-                    accentToken={palette.petalLight}
-                    photoSrc={dedication.photoSrc}
-                  />
+                  <PhotocardPlaceholder />
                 )}
               </div>
-
-              {dedication.photoCaption && (
-                <figcaption className="mt-3.5 flex items-center justify-between px-0.5">
-                  <span
-                    className="text-[11px] font-semibold tracking-wider uppercase"
-                    style={{ color: 'var(--text-secondary)' }}
-                  >
-                    {dedication.photoCaption}
-                  </span>
-                  <span
-                    className="inline-block h-2 w-2 rounded-full"
-                    style={{ backgroundColor: palette.petalLight }}
-                    aria-hidden="true"
-                  />
-                </figcaption>
-              )}
             </div>
           </figure>
 
           {/* RIGHT (Desktop) / BOTTOM (Mobile): Structured memory info */}
-          <div className="flex min-w-0 flex-col md:pr-6">
+          <div className="memory-content-enter flex min-w-0 flex-col md:pr-6">
             {/* Row 1: Memory Name + purely visual Date button beside it */}
             <header className="flex flex-wrap items-center gap-2.5 pr-8 md:pr-0">
               <h2

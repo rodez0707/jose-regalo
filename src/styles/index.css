@@ -172,7 +172,42 @@
   animation: modalBackdropReveal 260ms ease both;
 }
 
-/* Classic square pure-white instant photocard frame & visual date pill */
+/* Classic square pure-white instant photocard frame & fluid entrance animations */
+@keyframes photocardReveal {
+  0% {
+    opacity: 0;
+    transform: translateY(22px) scale(0.92) rotate(-3.5deg);
+  }
+  65% {
+    opacity: 1;
+    transform: translateY(-2px) scale(1.015) rotate(0.6deg);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1) rotate(0deg);
+  }
+}
+
+@keyframes memoryContentReveal {
+  0% {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.photocard-enter {
+  animation: photocardReveal 560ms cubic-bezier(0.22, 1, 0.36, 1) 70ms both;
+  will-change: transform, opacity;
+}
+
+.memory-content-enter {
+  animation: memoryContentReveal 460ms cubic-bezier(0.22, 1, 0.36, 1) 140ms both;
+}
+
 .photocard-frame {
   background-color: var(--bg-secondary);
   border: 1px solid var(--border-subtle);
