@@ -76,19 +76,19 @@ export function DedicationCard({ flower, palette, onClose }: DedicationCardProps
       onClick={onClose}
     >
       <article
-        className="dedication-card-enter glass-surface relative flex max-h-[88dvh] w-full max-w-2xl flex-col overflow-hidden rounded-3xl p-5 sm:p-7"
+        className="dedication-card-enter glass-surface relative flex max-h-[90dvh] w-full max-w-2xl flex-col overflow-hidden rounded-3xl p-5 sm:p-7 md:max-w-4xl md:p-10"
         onClick={(event) => event.stopPropagation()}
       >
         {/* Discrete close button in top-right corner */}
         <button
           type="button"
           onClick={onClose}
-          className="glass-pill absolute top-4 right-4 z-10 flex h-8 w-8 cursor-pointer items-center justify-center rounded-full"
+          className="glass-pill absolute top-4 right-4 z-10 flex h-9 w-9 cursor-pointer items-center justify-center rounded-full md:top-6 md:right-6"
           aria-label="Cerrar recuerdo"
         >
           <svg
-            width="14"
-            height="14"
+            width="15"
+            height="15"
             viewBox="0 0 24 24"
             fill="none"
             stroke="currentColor"
@@ -102,14 +102,11 @@ export function DedicationCard({ flower, palette, onClose }: DedicationCardProps
           </svg>
         </button>
 
-        {/* Responsive layout: stacked on mobile (photocard top, text bottom), split 2-column on desktop */}
-        <div className="flex flex-col gap-5 overflow-y-auto md:grid md:grid-cols-[248px_1fr] md:items-center md:gap-7">
-          {/* LEFT (Desktop) / TOP (Mobile): Pure classic square white photocard frame with fluid entrance */}
-          <figure
-            data-theme="light"
-            className="photocard-enter mx-auto w-full max-w-[240px] shrink-0 md:mx-0 md:max-w-none"
-          >
-            <div className="photocard-frame p-3 pb-11">
+        {/* Responsive layout: stacked on mobile (photocard top, text bottom), spacious 2-column on desktop */}
+        <div className="flex flex-col gap-6 overflow-y-auto md:grid md:grid-cols-[340px_1fr] md:items-center md:gap-10">
+          {/* LEFT (Desktop) / TOP (Mobile): Square photocard frame with fluid entrance & dark-mode gold/ivory contrast */}
+          <figure className="photocard-enter mx-auto w-full max-w-[250px] shrink-0 md:mx-0 md:max-w-none">
+            <div className="photocard-frame p-3.5 pb-12 md:p-4 md:pb-14">
               <div className="photocard-well relative aspect-square w-full overflow-hidden">
                 {!imageFailed && resolvedPhotoSrc ? (
                   <img
@@ -126,24 +123,24 @@ export function DedicationCard({ flower, palette, onClose }: DedicationCardProps
           </figure>
 
           {/* RIGHT (Desktop) / BOTTOM (Mobile): Structured memory info */}
-          <div className="memory-content-enter flex min-w-0 flex-col md:pr-6">
+          <div className="memory-content-enter flex min-w-0 flex-col md:pr-8">
             {/* Row 1: Memory Name + purely visual Date button beside it */}
-            <header className="flex flex-wrap items-center gap-2.5 pr-8 md:pr-0">
+            <header className="flex flex-wrap items-center gap-3 pr-8 md:pr-0">
               <h2
                 id="memory-title"
-                className="text-xl font-bold leading-snug tracking-tight sm:text-2xl"
+                className="text-xl font-bold leading-snug tracking-tight sm:text-2xl md:text-3xl"
                 style={{ color: 'var(--text-primary)' }}
               >
                 {dedication.title}
               </h2>
 
               <span
-                className="memory-date-badge inline-flex shrink-0 items-center gap-1.5 rounded-full px-3 py-1 text-[11px] font-semibold tracking-wide"
+                className="memory-date-badge inline-flex shrink-0 items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-semibold tracking-wide"
                 aria-label={`Fecha del recuerdo: ${dedication.date}`}
               >
                 <svg
-                  width="12"
-                  height="12"
+                  width="13"
+                  height="13"
                   viewBox="0 0 24 24"
                   fill="none"
                   stroke="currentColor"
@@ -162,14 +159,14 @@ export function DedicationCard({ flower, palette, onClose }: DedicationCardProps
             </header>
 
             <div
-              className="my-4 h-px w-full"
+              className="my-5 h-px w-full"
               style={{ backgroundColor: 'var(--border-subtle)' }}
               aria-hidden="true"
             />
 
             {/* Row 2: Memory Story */}
             <p
-              className="text-sm leading-relaxed font-normal sm:text-[15px]"
+              className="text-sm leading-relaxed font-normal sm:text-[15px] md:text-base md:leading-8"
               style={{ color: 'var(--text-secondary)' }}
             >
               {dedication.story}

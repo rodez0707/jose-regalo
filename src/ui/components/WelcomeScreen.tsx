@@ -218,7 +218,7 @@ export function WelcomeScreen({
         preserveAspectRatio="xMidYMid meet"
         aria-hidden="true"
       >
-        <MeadowBackdrop registerMeadowLayer={registerMeadowLayer} />
+        <MeadowBackdrop theme={theme} registerMeadowLayer={registerMeadowLayer} />
 
         {/* Left foreground garden entrance foliage (parts left as you enter) */}
         <g transform={isPortrait ? 'translate(135, 35)' : undefined}>

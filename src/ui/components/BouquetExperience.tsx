@@ -60,6 +60,7 @@ export function BouquetExperience({
     <main className="bouquet-stage garden-arrive-enter">
       <IsometricBouquetScene
         config={config}
+        theme={theme}
         engine={engine}
         discoveredIds={discoveredIds}
       />

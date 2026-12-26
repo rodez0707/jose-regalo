@@ -23,6 +23,8 @@
   --meadow-mid: #86CE38;
   --meadow-near: #6BB824;
   --meadow-stem: #3F8A1E;
+  --photocard-bg: #FFFFFF;
+  --photocard-border: #E2DDD2;
 }
 
 [data-theme='dark'] {
@@ -49,4 +51,6 @@
   --meadow-mid: #144340;
   --meadow-near: #0E3133;
   --meadow-stem: #22C55E;
+  --photocard-bg: #FAF9F6;
+  --photocard-border: #D4AF37;
 }

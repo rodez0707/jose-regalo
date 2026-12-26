@@ -1,14 +1,32 @@
-import { useMemo } from 'react';
+import { useEffect, useMemo, useRef } from 'react';
+import gsap from 'gsap';
 import {
   generateMeadowGeometry,
   type MeadowBloomSilhouette,
 } from '../../domain/meadow';
+import type { ThemeMode } from '../../domain/types';
 
 export interface MeadowBackdropProps {
+  readonly theme: ThemeMode;
   readonly registerMeadowLayer: (
     layer: 'far' | 'mid' | 'near',
     el: SVGGElement | null,
   ) => void;
+}
+
+const ORBIT_PIVOT_X = 400;
+const ORBIT_PIVOT_Y = 680;
+const ORBIT_RADIUS = 540;
+const DAY_WHEEL_MOD_DEG = 160; // Places Sun at upper-left (-20 deg) & Moon below horizon
+const NIGHT_WHEEL_MOD_DEG = 20; // Places Moon at upper-right (+20 deg) & Sun below horizon
+
+function getNextClockwiseAngle(currentDeg: number, targetModDeg: number): number {
+  const currentMod = ((currentDeg % 360) + 360) % 360;
+  let delta = targetModDeg - currentMod;
+  if (delta <= 0) {
+    delta += 360;
+  }
+  return currentDeg + delta;
 }
 
 /**
@@ -45,32 +63,37 @@ function MeadowLilyBlossom({ bloom }: { readonly bloom: MeadowBloomSilhouette })
         transform={`translate(${bloom.headX.toFixed(1)}, ${bloom.headY.toFixed(1)}) rotate(${bloom.tiltDeg.toFixed(1)}) scale(${bloom.scale.toFixed(2)})`}
         opacity={blossomOpacity}
       >
-        {/* Left arching rounded petal */}
         <path
           d="M 0 2 C -7 -1, -13 -8, -11 -13 C -9 -16, -4 -12, 0 -4 Z"
           fill={bloom.blossomToken}
           fillOpacity={0.85}
         />
-        {/* Right arching rounded petal */}
         <path
           d="M 0 2 C 7 -1, 13 -8, 11 -13 C 9 -16, 4 -12, 0 -4 Z"
           fill={bloom.blossomToken}
           fillOpacity={0.85}
         />
-        {/* Central upright soft rounded petal */}
         <path
           d="M 0 2 C -5 -4, -5 -13, 0 -17 C 5 -13, 5 -4, 0 2 Z"
           fill={bloom.blossomToken}
         />
-        {/* Soft luminous center dot */}
         <circle cx={0} cy={-5} r={2.2} fill="var(--bg-secondary)" fillOpacity={0.8} />
       </g>
     </g>
   );
 }
 
-export function MeadowBackdrop({ registerMeadowLayer }: MeadowBackdropProps) {
+const SUN_RAY_ANGLES = [0, 45, 90, 135, 180, 225, 270, 315];
+
+export function MeadowBackdrop({ theme, registerMeadowLayer }: MeadowBackdropProps) {
   const meadow = useMemo(() => generateMeadowGeometry(), []);
+
+  const celestialWheelRef = useRef<SVGGElement | null>(null);
+  const initialAngleRef = useRef<number>(
+    theme === 'light' ? DAY_WHEEL_MOD_DEG : NIGHT_WHEEL_MOD_DEG,
+  );
+  const orbitAngleRef = useRef<number>(initialAngleRef.current);
+  const prevThemeRef = useRef<ThemeMode>(theme);
 
   const farBlooms = useMemo(
     () => meadow.blooms.filter((b) => b.layer === 'far'),
@@ -84,6 +107,36 @@ export function MeadowBackdrop({ registerMeadowLayer }: MeadowBackdropProps) {
     () => meadow.blooms.filter((b) => b.layer === 'near'),
     [meadow.blooms],
   );
+
+  // Clockwise orbital transition: Moon sets behind right hills while Sun rises from left hills (and vice versa)
+  useEffect(() => {
+    const wheel = celestialWheelRef.current;
+    if (!wheel || prevThemeRef.current === theme) return;
+
+    prevThemeRef.current = theme;
+    const targetMod = theme === 'light' ? DAY_WHEEL_MOD_DEG : NIGHT_WHEEL_MOD_DEG;
+    const nextAngle = getNextClockwiseAngle(orbitAngleRef.current, targetMod);
+    const proxy = { angle: orbitAngleRef.current };
+
+    const tween = gsap.to(proxy, {
+      angle: nextAngle,
+      duration: 1.45,
+      ease: 'power2.inOut',
+      onUpdate: () => {
+        orbitAngleRef.current = proxy.angle;
+        wheel.setAttribute(
+          'transform',
+          `rotate(${proxy.angle.toFixed(2)} ${ORBIT_PIVOT_X} ${ORBIT_PIVOT_Y})`,
+        );
+      },
+    });
+
+    return () => {
+      tween.kill();
+    };
+  }, [theme]);
+
+  const initialTransform = `rotate(${initialAngleRef.current} ${ORBIT_PIVOT_X} ${ORBIT_PIVOT_Y})`;
 
   return (
     <g data-anim="meadow-backdrop" aria-hidden="true" pointerEvents="none">
@@ -165,24 +218,65 @@ export function MeadowBackdrop({ registerMeadowLayer }: MeadowBackdropProps) {
         ))}
       </g>
 
-      {/* Soft sun / moon celestial light orb (scoped to light tokens so it is always radiant) */}
-      <g data-theme="light">
-        <defs>
-          <radialGradient id="meadow-celestial-orb" cx="50%" cy="50%" r="50%">
-            <stop offset="0%" stopColor="var(--bg-secondary)" stopOpacity={0.82} />
-            <stop offset="30%" stopColor="var(--accent-hover)" stopOpacity={0.32} />
-            <stop offset="70%" stopColor="var(--accent-hover)" stopOpacity={0.08} />
-            <stop offset="100%" stopColor="var(--accent-hover)" stopOpacity={0} />
-          </radialGradient>
-        </defs>
-        <circle
-          cx={565}
-          cy={124}
-          r={170}
-          fill="url(#meadow-celestial-orb)"
-          className="theme-atmosphere-glow"
-        />
-        <circle cx={565} cy={124} r={22} fill="var(--bg-secondary)" fillOpacity={0.85} />
+      {/* Revolving celestial wheel rendered BEHIND the hills so Sun & Moon rise and set naturally */}
+      <g ref={celestialWheelRef} transform={initialTransform}>
+        {/* MOON (top of wheel -> rests on upper-right in Night, sets behind right hills on Day) */}
+        <g
+          data-theme="light"
+          transform={`translate(${ORBIT_PIVOT_X}, ${ORBIT_PIVOT_Y - ORBIT_RADIUS})`}
+        >
+          <defs>
+            <radialGradient id="meadow-moon-halo" cx="50%" cy="50%" r="50%">
+              <stop offset="0%" stopColor="var(--bg-secondary)" stopOpacity={0.78} />
+              <stop offset="32%" stopColor="var(--accent-hover)" stopOpacity={0.28} />
+              <stop offset="72%" stopColor="var(--accent-hover)" stopOpacity={0.07} />
+              <stop offset="100%" stopColor="var(--accent-hover)" stopOpacity={0} />
+            </radialGradient>
+          </defs>
+          <circle cx={0} cy={0} r={145} fill="url(#meadow-moon-halo)" />
+          <circle cx={0} cy={0} r={28} fill="var(--bg-secondary)" fillOpacity={0.96} />
+          {/* Delicate lunar craters */}
+          <circle cx={-8} cy={-6} r={5} fill="var(--border-subtle)" fillOpacity={0.55} />
+          <circle cx={9} cy={7} r={6.5} fill="var(--border-subtle)" fillOpacity={0.45} />
+          <circle cx={6} cy={-11} r={3.2} fill="var(--border-subtle)" fillOpacity={0.4} />
+        </g>
+
+        {/* SUN (bottom of wheel -> rises from left hills into upper-left sky on Day, sets right on Night) */}
+        <g
+          data-theme="light"
+          transform={`translate(${ORBIT_PIVOT_X}, ${ORBIT_PIVOT_Y + ORBIT_RADIUS})`}
+        >
+          <defs>
+            <radialGradient id="meadow-sun-halo" cx="50%" cy="50%" r="50%">
+              <stop offset="0%" stopColor="var(--bg-secondary)" stopOpacity={0.95} />
+              <stop offset="28%" stopColor="var(--accent-hover)" stopOpacity={0.45} />
+              <stop offset="65%" stopColor="var(--status-warning)" stopOpacity={0.14} />
+              <stop offset="100%" stopColor="var(--accent-hover)" stopOpacity={0} />
+            </radialGradient>
+            <radialGradient id="meadow-sun-core" cx="40%" cy="40%" r="60%">
+              <stop offset="0%" stopColor="var(--bg-secondary)" stopOpacity={1} />
+              <stop offset="72%" stopColor="var(--accent-hover)" stopOpacity={0.85} />
+              <stop offset="100%" stopColor="var(--status-warning)" stopOpacity={0.9} />
+            </radialGradient>
+          </defs>
+          <circle cx={0} cy={0} r={175} fill="url(#meadow-sun-halo)" />
+          {/* Soft radiant sunbeams */}
+          {SUN_RAY_ANGLES.map((angle) => (
+            <line
+              key={angle}
+              x1={0}
+              y1={-40}
+              x2={0}
+              y2={-56}
+              transform={`rotate(${angle})`}
+              stroke="var(--bg-secondary)"
+              strokeWidth={3}
+              strokeLinecap="round"
+              strokeOpacity={0.65}
+            />
+          ))}
+          <circle cx={0} cy={0} r={31} fill="url(#meadow-sun-core)" />
+        </g>
       </g>
 
       {/* FAR MEADOW LAYER (subtle depth parallax) */}

@@ -5,7 +5,7 @@ import {
 } from '../../application/useBouquetEngine';
 import { useResponsiveViewBox } from '../../application/useResponsiveViewBox';
 import { generateTerrariumGeometry } from '../../domain/isometric';
-import type { BouquetConfig, FlowerDefinition } from '../../domain/types';
+import type { BouquetConfig, FlowerDefinition, ThemeMode } from '../../domain/types';
 import { IsometricFlower } from './IsometricFlower';
 import {
   TerrariumBack,
@@ -16,6 +16,7 @@ import { MeadowBackdrop } from './MeadowBackdrop';
 
 export interface IsometricBouquetSceneProps {
   readonly config: BouquetConfig;
+  readonly theme: ThemeMode;
   readonly engine: UseBouquetEngineResult;
   readonly discoveredIds: ReadonlySet<string>;
 }
@@ -24,6 +25,7 @@ const BURST_SLOTS = Array.from({ length: MAX_BURST_PARTICLES }, (_, i) => i);
 
 export function IsometricBouquetScene({
   config,
+  theme,
   engine,
   discoveredIds,
 }: IsometricBouquetSceneProps) {
@@ -59,8 +61,8 @@ export function IsometricBouquetScene({
         </radialGradient>
       </defs>
 
-      {/* Atmospheric flower meadow backdrop with 3 parallax depth layers */}
-      <MeadowBackdrop registerMeadowLayer={engine.registerMeadowLayer} />
+      {/* Atmospheric flower meadow backdrop with 3 parallax depth layers & orbiting sun/moon */}
+      <MeadowBackdrop theme={theme} registerMeadowLayer={engine.registerMeadowLayer} />
 
       {/* Warm sunlit / nocturnal radiant aura around the bouquet */}
       <ellipse

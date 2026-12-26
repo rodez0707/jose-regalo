@@ -147,7 +147,7 @@
 @keyframes modalCardReveal {
   0% {
     opacity: 0;
-    transform: translateY(16px) scale(0.95);
+    transform: translateY(28px) scale(0.92);
   }
   100% {
     opacity: 1;
@@ -165,22 +165,25 @@
 }
 
 .dedication-card-enter {
-  animation: modalCardReveal 340ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation: modalCardReveal 520ms cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
 .dedication-backdrop-enter {
-  animation: modalBackdropReveal 260ms ease both;
+  animation: modalBackdropReveal 360ms ease both;
 }
 
-/* Classic square pure-white instant photocard frame & fluid entrance animations */
+/* Classic square instant photocard frame & expressive fluid entrance */
 @keyframes photocardReveal {
   0% {
     opacity: 0;
-    transform: translateY(22px) scale(0.92) rotate(-3.5deg);
+    transform: translateY(48px) scale(0.82) rotate(-7.5deg);
   }
-  65% {
+  58% {
     opacity: 1;
-    transform: translateY(-2px) scale(1.015) rotate(0.6deg);
+    transform: translateY(-6px) scale(1.03) rotate(1.4deg);
+  }
+  82% {
+    transform: translateY(2px) scale(0.995) rotate(-0.4deg);
   }
   100% {
     opacity: 1;
@@ -191,7 +194,7 @@
 @keyframes memoryContentReveal {
   0% {
     opacity: 0;
-    transform: translateY(14px);
+    transform: translateY(22px);
   }
   100% {
     opacity: 1;
@@ -200,21 +203,25 @@
 }
 
 .photocard-enter {
-  animation: photocardReveal 560ms cubic-bezier(0.22, 1, 0.36, 1) 70ms both;
+  animation: photocardReveal 860ms cubic-bezier(0.22, 1, 0.36, 1) 90ms both;
   will-change: transform, opacity;
 }
 
 .memory-content-enter {
-  animation: memoryContentReveal 460ms cubic-bezier(0.22, 1, 0.36, 1) 140ms both;
+  animation: memoryContentReveal 620ms cubic-bezier(0.22, 1, 0.36, 1) 200ms both;
 }
 
 .photocard-frame {
-  background-color: var(--bg-secondary);
-  border: 1px solid var(--border-subtle);
+  background-color: var(--photocard-bg);
+  border: 2px solid var(--photocard-border);
   border-radius: 0;
   box-shadow:
-    0 18px 34px -14px color-mix(in srgb, var(--text-primary) 28%, transparent),
-    0 4px 12px -4px color-mix(in srgb, var(--text-primary) 16%, transparent);
+    0 24px 44px -16px color-mix(in srgb, var(--text-primary) 28%, transparent),
+    0 6px 16px -4px color-mix(in srgb, var(--photocard-border) 34%, transparent);
+  transition:
+    background-color 400ms ease,
+    border-color 400ms ease,
+    box-shadow 400ms ease;
 }
 
 .photocard-well {
