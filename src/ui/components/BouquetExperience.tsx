@@ -80,15 +80,17 @@ export function BouquetExperience({
 
       gsap.set(stage, {
         transformOrigin: `${pivotX.toFixed(1)}px ${pivotY.toFixed(1)}px`,
+        filter: 'blur(0px)',
       });
 
       const tl = gsap.timeline();
 
-      // Smoothly dive into the heart of the selected lily
+      // Smoothly dive into the heart of the selected lily with real optical blur across all browsers
       tl.to(
         stage,
         {
           scale: 3.35,
+          filter: 'blur(18px)',
           duration: 0.72,
           ease: 'power3.inOut',
         },
@@ -122,7 +124,7 @@ export function BouquetExperience({
     const tl = gsap.timeline({
       onComplete: () => {
         if (stage) {
-          gsap.set(stage, { clearProps: 'transform,transformOrigin' });
+          gsap.set(stage, { clearProps: 'transform,transformOrigin,filter' });
         }
         setSelectedFlower(null);
         setPhase('idle');
@@ -138,12 +140,13 @@ export function BouquetExperience({
       0.28,
     );
 
-    // Smoothly pull the camera back out of the lily to the main garden view
+    // Smoothly pull the camera back out of the lily and sharpen back to the main garden view
     if (stage) {
       tl.to(
         stage,
         {
           scale: 1,
+          filter: 'blur(0px)',
           duration: 0.72,
           ease: 'power3.out',
         },
@@ -177,7 +180,7 @@ export function BouquetExperience({
       {/* Camera zoom container wrapping the live interactive garden */}
       <div
         ref={cameraStageRef}
-        className={`h-full w-full will-change-transform ${isZoomed ? 'pointer-events-none' : ''}`}
+        className={`h-full w-full ${isZoomed ? 'pointer-events-none' : ''}`}
       >
         <IsometricBouquetScene
           config={config}
