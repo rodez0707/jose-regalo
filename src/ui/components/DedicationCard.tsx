@@ -125,11 +125,14 @@ export function DedicationCard({ flower, palette, onClose }: DedicationCardProps
         </button>
 
         {/* Responsive layout: stacked on mobile (photocard top, text bottom), split 2-column on desktop */}
-        <div className="flex flex-col gap-5 overflow-y-auto md:grid md:grid-cols-[230px_1fr] md:items-center md:gap-7">
-          {/* LEFT (Desktop) / TOP (Mobile): Photocard frame */}
-          <figure className="mx-auto w-full max-w-[220px] shrink-0 md:mx-0 md:max-w-none">
-            <div className="photocard-frame rounded-2xl p-2.5 pb-4">
-              <div className="photocard-well relative aspect-[4/5] w-full overflow-hidden rounded-xl">
+        <div className="flex flex-col gap-5 overflow-y-auto md:grid md:grid-cols-[248px_1fr] md:items-center md:gap-7">
+          {/* LEFT (Desktop) / TOP (Mobile): Classic square pure-white photocard frame */}
+          <figure
+            data-theme="light"
+            className="mx-auto w-full max-w-[240px] shrink-0 md:mx-0 md:max-w-none"
+          >
+            <div className="photocard-frame p-3 pb-8">
+              <div className="photocard-well relative aspect-square w-full overflow-hidden">
                 {!imageFailed && dedication.photoSrc ? (
                   <img
                     src={dedication.photoSrc}
@@ -146,10 +149,10 @@ export function DedicationCard({ flower, palette, onClose }: DedicationCardProps
               </div>
 
               {dedication.photoCaption && (
-                <figcaption className="mt-2.5 flex items-center justify-between px-1">
+                <figcaption className="mt-3.5 flex items-center justify-between px-0.5">
                   <span
                     className="text-[11px] font-semibold tracking-wider uppercase"
-                    style={{ color: 'var(--text-muted)' }}
+                    style={{ color: 'var(--text-secondary)' }}
                   >
                     {dedication.photoCaption}
                   </span>

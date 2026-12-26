@@ -172,18 +172,20 @@
   animation: modalBackdropReveal 260ms ease both;
 }
 
-/* Photocard frame & purely visual date pill inside memory modal */
+/* Classic square pure-white instant photocard frame & visual date pill */
 .photocard-frame {
   background-color: var(--bg-secondary);
   border: 1px solid var(--border-subtle);
+  border-radius: 0;
   box-shadow:
-    0 14px 30px -12px color-mix(in srgb, var(--text-primary) 24%, transparent),
-    0 4px 10px -4px color-mix(in srgb, var(--text-primary) 12%, transparent);
+    0 18px 34px -14px color-mix(in srgb, var(--text-primary) 28%, transparent),
+    0 4px 12px -4px color-mix(in srgb, var(--text-primary) 16%, transparent);
 }
 
 .photocard-well {
   background-color: var(--bg-elevated);
   border: 1px solid var(--border-subtle);
+  border-radius: 0;
 }
 
 .memory-date-badge {
