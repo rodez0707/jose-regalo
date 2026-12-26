@@ -144,17 +144,6 @@
   animation: dedicationCoreBreath 2.8s ease-in-out infinite;
 }
 
-@keyframes modalCardReveal {
-  0% {
-    opacity: 0;
-    transform: translateY(28px) scale(0.92);
-  }
-  100% {
-    opacity: 1;
-    transform: translateY(0) scale(1);
-  }
-}
-
 @keyframes modalBackdropReveal {
   0% {
     opacity: 0;
@@ -164,12 +153,37 @@
   }
 }
 
-.dedication-card-enter {
-  animation: modalCardReveal 520ms cubic-bezier(0.22, 1, 0.36, 1) both;
+@keyframes modalBackdropExit {
+  0% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes memoryOverlayExit {
+  0% {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(0.92) translateY(14px);
+  }
 }
 
 .dedication-backdrop-enter {
-  animation: modalBackdropReveal 360ms ease both;
+  animation: modalBackdropReveal 460ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.dedication-backdrop-exit {
+  animation: modalBackdropExit 300ms ease forwards;
+  pointer-events: none;
+}
+
+.memory-overlay-exit {
+  animation: memoryOverlayExit 280ms cubic-bezier(0.4, 0, 1, 1) forwards;
 }
 
 /* Classic square instant photocard frame & expressive fluid entrance */
@@ -203,12 +217,29 @@
 }
 
 .photocard-enter {
-  animation: photocardReveal 860ms cubic-bezier(0.22, 1, 0.36, 1) 90ms both;
+  animation: photocardReveal 860ms cubic-bezier(0.22, 1, 0.36, 1) 80ms both;
   will-change: transform, opacity;
 }
 
 .memory-content-enter {
-  animation: memoryContentReveal 620ms cubic-bezier(0.22, 1, 0.36, 1) 200ms both;
+  animation: memoryContentReveal 620ms cubic-bezier(0.22, 1, 0.36, 1) 180ms both;
+}
+
+.frameless-memory-backdrop {
+  background-color: color-mix(in srgb, var(--bg-primary) 54%, transparent);
+  backdrop-filter: blur(22px);
+  -webkit-backdrop-filter: blur(22px);
+}
+
+.frameless-memory-title {
+  color: var(--text-primary);
+  text-shadow: 0 4px 20px color-mix(in srgb, var(--bg-primary) 65%, transparent);
+}
+
+.frameless-memory-story {
+  color: var(--text-primary);
+  opacity: 0.9;
+  text-shadow: 0 2px 14px color-mix(in srgb, var(--bg-primary) 60%, transparent);
 }
 
 .photocard-frame {
@@ -216,8 +247,8 @@
   border: 1px solid var(--border-subtle);
   border-radius: 0;
   box-shadow:
-    0 18px 34px -14px color-mix(in srgb, var(--text-primary) 28%, transparent),
-    0 4px 12px -4px color-mix(in srgb, var(--text-primary) 16%, transparent);
+    0 24px 48px -14px color-mix(in srgb, var(--text-primary) 34%, transparent),
+    0 6px 18px -4px color-mix(in srgb, var(--text-primary) 18%, transparent);
 }
 
 .photocard-well {
