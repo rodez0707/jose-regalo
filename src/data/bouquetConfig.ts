@@ -211,12 +211,12 @@ export const BOUQUET_CONFIG: BouquetConfig = {
         { id: 'leaf-hr-2', t: 0.65, side: -1, length: 38, width: 11, angleOffsetDeg: -20 },
       ],
       dedication: {
-        title: 'Bajo el cielo de esa noche',
-        date: '22 May 2025',
+        title: 'Formato APA',
+        date: '03/11/2026',
         story:
-          'Cuando cayó la noche y todo quedó en calma, bastó una conversación tuya para iluminarlo todo. Guardo este instante como uno de esos refugios a los que siempre quiero volver.',
+          'Esta fue la primera ves que viniste a la casa tu sola, fue gracioso que una de las cosas q hicimos fue q me ayudaras a ponerle las reglas apa a uno de mis trabajos.',
         photoSrc: '/recuerdos/5005839651587165532.jpg',
-        photoAlt: 'Foto del recuerdo: Bajo el cielo de esa noche',
+        photoAlt: 'Foto del recuerdo: Formato APA',
         photoCaption: 'Recuerdo II',
       },
     },
