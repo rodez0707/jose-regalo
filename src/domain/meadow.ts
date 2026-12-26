@@ -23,12 +23,24 @@ export interface MeadowStar {
   readonly delaySec: number;
 }
 
+export interface MeadowCloud {
+  readonly id: string;
+  readonly x: number;
+  readonly y: number;
+  readonly scale: number;
+  readonly opacity: number;
+  readonly variant: 0 | 1 | 2;
+  readonly driftDurationSec: number;
+  readonly driftDelaySec: number;
+}
+
 export interface MeadowSceneGeometry {
   readonly farHillPathD: string;
   readonly midHillPathD: string;
   readonly nearHillPathD: string;
   readonly blooms: readonly MeadowBloomSilhouette[];
   readonly stars: readonly MeadowStar[];
+  readonly clouds: readonly MeadowCloud[];
 }
 
 function seededRandom(seed: number): () => number {
@@ -137,11 +149,24 @@ export function generateMeadowGeometry(): MeadowSceneGeometry {
     });
   }
 
+  // Soft fluffy cumulus clouds visible in Day mode (balanced across both mobile portrait and ultrawide desktop)
+  const clouds: readonly MeadowCloud[] = [
+    { id: 'cloud-far-left', x: -240, y: 150, scale: 1.12, opacity: 0.72, variant: 0, driftDurationSec: 28, driftDelaySec: -4 },
+    { id: 'cloud-left-mid', x: 65, y: 265, scale: 0.88, opacity: 0.64, variant: 1, driftDurationSec: 24, driftDelaySec: -11 },
+    { id: 'cloud-center-top-left', x: 245, y: 82, scale: 0.92, opacity: 0.78, variant: 2, driftDurationSec: 32, driftDelaySec: -7 },
+    { id: 'cloud-center-upper', x: 468, y: 42, scale: 0.76, opacity: 0.68, variant: 0, driftDurationSec: 26, driftDelaySec: -15 },
+    { id: 'cloud-center-right', x: 565, y: 192, scale: 0.96, opacity: 0.74, variant: 1, driftDurationSec: 30, driftDelaySec: -2 },
+    { id: 'cloud-right-mid', x: 830, y: 118, scale: 1.18, opacity: 0.76, variant: 0, driftDurationSec: 34, driftDelaySec: -19 },
+    { id: 'cloud-right-low', x: 1035, y: 278, scale: 0.9, opacity: 0.62, variant: 2, driftDurationSec: 25, driftDelaySec: -9 },
+    { id: 'cloud-far-right', x: 1290, y: 165, scale: 1.08, opacity: 0.7, variant: 1, driftDurationSec: 29, driftDelaySec: -14 },
+  ];
+
   return {
     farHillPathD,
     midHillPathD,
     nearHillPathD,
     blooms,
     stars,
+    clouds,
   };
 }

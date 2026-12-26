@@ -3,6 +3,7 @@ import gsap from 'gsap';
 import {
   generateMeadowGeometry,
   type MeadowBloomSilhouette,
+  type MeadowCloud,
 } from '../../domain/meadow';
 import type { ThemeMode } from '../../domain/types';
 
@@ -84,6 +85,65 @@ function MeadowLilyBlossom({ bloom }: { readonly bloom: MeadowBloomSilhouette })
 }
 
 const SUN_RAY_ANGLES = [0, 45, 90, 135, 180, 225, 270, 315];
+
+function SoftDayCloud({ cloud }: { readonly cloud: MeadowCloud }) {
+  return (
+    <g
+      transform={`translate(${cloud.x.toFixed(1)}, ${cloud.y.toFixed(1)}) scale(${cloud.scale.toFixed(2)})`}
+      opacity={cloud.opacity}
+    >
+      <g
+        className="meadow-cloud-drift"
+        style={{
+          animationDuration: `${cloud.driftDurationSec}s`,
+          animationDelay: `${cloud.driftDelaySec}s`,
+        }}
+      >
+        {cloud.variant === 0 && (
+          <>
+            <path
+              d="M -68 18 H 66 C 80 18, 88 8, 84 -4 C 81 -15, 70 -20, 58 -18 C 53 -35, 36 -46, 17 -44 C 4 -56, -18 -56, -30 -40 C -45 -42, -59 -31, -60 -16 C -74 -15, -83 -4, -80 8 C -78 14, -73 18, -68 18 Z"
+              fill="var(--bg-secondary)"
+            />
+            <path
+              d="M -66 18 H 64 C 74 18, 81 12, 82 5 C 62 11, 22 12, -24 10 C -48 9, -66 11, -76 9 C -74 15, -70 18, -66 18 Z"
+              fill="var(--day-sky-horizon)"
+              fillOpacity={0.75}
+            />
+          </>
+        )}
+
+        {cloud.variant === 1 && (
+          <>
+            <path
+              d="M -56 16 H 54 C 66 16, 73 7, 70 -3 C 67 -13, 57 -18, 47 -16 C 41 -33, 21 -42, 4 -35 C -10 -45, -31 -40, -37 -24 C -50 -24, -61 -15, -62 -3 C -64 8, -61 16, -56 16 Z"
+              fill="var(--bg-secondary)"
+            />
+            <path
+              d="M -54 16 H 52 C 60 16, 66 11, 68 5 C 46 10, 12 11, -24 9 C -42 8, -54 10, -60 8 C -59 13, -57 16, -54 16 Z"
+              fill="var(--day-sky-horizon)"
+              fillOpacity={0.72}
+            />
+          </>
+        )}
+
+        {cloud.variant === 2 && (
+          <>
+            <path
+              d="M -46 14 H 46 C 57 14, 63 6, 60 -3 C 58 -11, 49 -15, 40 -14 C 35 -28, 17 -35, 3 -29 C -8 -36, -24 -32, -29 -19 C -40 -19, -50 -12, -52 -2 C -54 7, -51 14, -46 14 Z"
+              fill="var(--bg-secondary)"
+            />
+            <path
+              d="M -44 14 H 44 C 52 14, 57 10, 58 5 C 38 9, 10 10, -18 8 C -34 7, -44 9, -50 7 C -49 11, -47 14, -44 14 Z"
+              fill="var(--day-sky-horizon)"
+              fillOpacity={0.7}
+            />
+          </>
+        )}
+      </g>
+    </g>
+  );
+}
 
 export function MeadowBackdrop({ theme, registerMeadowLayer }: MeadowBackdropProps) {
   const meadow = useMemo(() => generateMeadowGeometry(), []);
@@ -337,6 +397,13 @@ export function MeadowBackdrop({ theme, registerMeadowLayer }: MeadowBackdropPro
           ))}
           <circle cx={0} cy={0} r={31} fill="var(--sun-core)" fillOpacity={0.98} />
         </g>
+      </g>
+
+      {/* Soft drifting daytime clouds (fade gently away at dusk over 2.5s) */}
+      <g className="day-atmosphere-layer" data-theme="light">
+        {meadow.clouds.map((cloud) => (
+          <SoftDayCloud key={cloud.id} cloud={cloud} />
+        ))}
       </g>
 
       {/* FAR MEADOW LAYER (Day base + smoothly crossfading Night overlay) */}

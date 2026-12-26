@@ -368,6 +368,16 @@
   }
 }
 
+@keyframes cloudGentleDrift {
+  0%,
+  100% {
+    transform: translateX(-22px);
+  }
+  50% {
+    transform: translateX(26px);
+  }
+}
+
 .meadow-bloom-sway {
   transform-box: fill-box;
   transform-origin: bottom center;
@@ -378,6 +388,10 @@
   transform-box: fill-box;
   transform-origin: center;
   animation: starTwinkle 4.2s ease-in-out infinite;
+}
+
+.meadow-cloud-drift {
+  animation: cloudGentleDrift 28s ease-in-out infinite;
 }
 
 /* Welcome presentation screen typography, entrance & garden arrival reveal */
