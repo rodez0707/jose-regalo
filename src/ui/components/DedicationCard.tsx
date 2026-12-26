@@ -104,8 +104,11 @@ export function DedicationCard({ flower, palette, onClose }: DedicationCardProps
 
         {/* Responsive layout: stacked on mobile (photocard top, text bottom), spacious 2-column on desktop */}
         <div className="flex flex-col gap-6 overflow-y-auto md:grid md:grid-cols-[340px_1fr] md:items-center md:gap-10">
-          {/* LEFT (Desktop) / TOP (Mobile): Square photocard frame with fluid entrance & dark-mode gold/ivory contrast */}
-          <figure className="photocard-enter mx-auto w-full max-w-[250px] shrink-0 md:mx-0 md:max-w-none">
+          {/* LEFT (Desktop) / TOP (Mobile): Classic pure-white square photocard frame with fluid entrance */}
+          <figure
+            data-theme="light"
+            className="photocard-enter mx-auto w-full max-w-[250px] shrink-0 md:mx-0 md:max-w-none"
+          >
             <div className="photocard-frame p-3.5 pb-12 md:p-4 md:pb-14">
               <div className="photocard-well relative aspect-square w-full overflow-hidden">
                 {!imageFailed && resolvedPhotoSrc ? (

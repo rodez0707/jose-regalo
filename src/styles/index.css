@@ -212,16 +212,12 @@
 }
 
 .photocard-frame {
-  background-color: var(--photocard-bg);
-  border: 2px solid var(--photocard-border);
+  background-color: var(--bg-secondary);
+  border: 1px solid var(--border-subtle);
   border-radius: 0;
   box-shadow:
-    0 24px 44px -16px color-mix(in srgb, var(--text-primary) 28%, transparent),
-    0 6px 16px -4px color-mix(in srgb, var(--photocard-border) 34%, transparent);
-  transition:
-    background-color 400ms ease,
-    border-color 400ms ease,
-    box-shadow 400ms ease;
+    0 18px 34px -14px color-mix(in srgb, var(--text-primary) 28%, transparent),
+    0 4px 12px -4px color-mix(in srgb, var(--text-primary) 16%, transparent);
 }
 
 .photocard-well {
