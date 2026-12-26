@@ -243,12 +243,12 @@ export const BOUQUET_CONFIG: BouquetConfig = {
         { id: 'leaf-hc-2', t: 0.56, side: 1, length: 54, width: 14, angleOffsetDeg: 28 },
       ],
       dedication: {
-        title: 'El día que todo floreció',
-        date: '19 Ago 2025',
+        title: 'Potter Smoothie',
+        date: '21/02/2026',
         story:
-          'Hay recuerdos que se quedan para siempre como un ramo que nunca se marchita. Este es uno de esos días que llevo guardado con todo mi cariño para revivirlo cada vez que vuelvas aquí.',
+          'Ese dia fuimos a tomarnos unos batidos a la cafeteria de harry potter y me aplicaste la de “el tuyo sabe mejor”. Me quitaste mi batido de fresa y me diste el tuyo de mora porque te gusto mas.',
         photoSrc: '/recuerdos/5005839651587165531.jpg',
-        photoAlt: 'Foto del recuerdo: El día que todo floreció',
+        photoAlt: 'Foto del recuerdo: Potter Smoothie',
         photoCaption: 'Recuerdo III',
       },
     },
